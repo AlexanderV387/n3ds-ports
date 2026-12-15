@@ -1,0 +1,14 @@
+
+[Statedef -2]
+
+[State -2, clip]
+type = DisplayToClipboard
+trigger1 = 1
+text = "S %d T %d F %d X %d ES %d EF %d"
+params = stateno, time, facing, floor(pos x), enemy,stateno, enemy,facing
+ignorehitpause = 1
+
+[State -2, p2 no ctrl]
+type = CtrlSet
+trigger1 = teamside = 2
+value = 0

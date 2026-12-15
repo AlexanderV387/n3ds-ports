@@ -1,0 +1,18 @@
+[State -1, test behind]
+type = PosSet
+trigger1 = command = "x"
+trigger1 = ctrl
+x = (enemy,pos x) + 30
+
+[State -1, test turn]
+type = Turn
+trigger1 = command = "x"
+trigger1 = ctrl
+
+[State -1, test hit]
+type = ChangeState
+trigger1 = command = "x"
+trigger1 = ctrl
+value = 210
+
+
