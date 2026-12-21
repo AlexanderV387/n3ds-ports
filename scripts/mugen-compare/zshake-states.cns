@@ -1,0 +1,60 @@
+;---------------------------------------------------------------------------
+
+[Statedef -3]
+
+;This controller plays a sound everytime KFM lands from a jump, or
+;from his back-dash.
+[State -3, Landing Sound]
+type = PlaySnd
+triggerall = Time = 1
+trigger1 = stateno = 52 ;Jump land
+trigger2 = stateno = 106 ;Run-back land
+value = 40, 0
+
+; Test: a hit with a long p2 shake into a custom state that keeps moving
+[Statedef 1990]
+type = S
+movetype = A
+physics = S
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 1990, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 10
+animtype = Light
+hitflag = MAF
+guardflag =
+pausetime = 0,20
+p2stateno = 1995
+ground.type = High
+ground.hittime = 20
+ground.velocity = -3
+
+[State 1990, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1995]
+type = S
+movetype = H
+physics = N
+velset = -3,0
+anim = 5002
+ctrl = 0
+
+[State 1995, move]
+type = VelSet
+trigger1 = 1
+x = -3
+
+[State 1995, end]
+type = SelfState
+trigger1 = Time = 40
+value = 0
+ctrl = 1

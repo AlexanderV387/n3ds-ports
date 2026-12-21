@@ -24,15 +24,18 @@ for i in 1 2 3 4 5 6 7 8; do
   if [ "$ts" = "1" ]; then ok=1; break; fi
 done
 [ $ok = 1 ] || { echo "P1's clipboard not shown"; env -i HOME=/root PATH=/usr/bin:/bin wineserver -k; exit 1; }
+# P2's keys held all along (HOLD2KEYS, xdotool key names)
+for k in $HOLD2KEYS; do xdotool keydown --window "$WIN" $k; done
 # paused first; x held over the first steps, so the move starts inside
 # the capture
 xdotool key --window "$WIN" Pause; sleep 0.5
 for k in $(seq 1000 $((1000+N))); do
   import -window root -crop $CROP +repage "$OUT/f$k.png" 2>/dev/null
-  [ $k = 1003 ] && xdotool keydown --window "$WIN" l
-  [ $k = 1007 ] && xdotool keyup --window "$WIN" l
+  [ $k = 1003 ] && for key in ${P1KEYS:-l}; do xdotool keydown --window "$WIN" $key; done
+  [ $k = 1007 ] && for key in ${P1KEYS:-l}; do xdotool keyup --window "$WIN" $key; done
   xdotool key --window "$WIN" Scroll_Lock; sleep 0.12
 done
+for k in $HOLD2KEYS; do xdotool keyup --window "$WIN" $k; done
 env -i HOME=/root PATH=/usr/bin:/bin wineserver -k 2>/dev/null
 python3 "$T/mugen_ocr.py" read "$OUT"/f*.png > "$OUT/mugen.txt"
 echo "$(wc -l < "$OUT/mugen.txt") ticks read"

@@ -77,8 +77,11 @@ def block(exprs, state, dist, dummy):
         out.append('[State -2, cmp dist]\ntype = PosAdd\ntrigger1 = %s\nx = (p2dist x) - %s\nignorehitpause = 1\n' % (go, dist))
     if state is not None:
         out.append('[State -2, cmp go]\ntype = ChangeState\ntrigger1 = %s\nvalue = %s\nctrl = 0\n' % (go, state))
-    if dummy:
+    if dummy == 'stand':
         out.append('[State -2, cmp dummy]\ntype = CtrlSet\ntrigger1 = teamside = 2\nvalue = 0\nignorehitpause = 1\n')
+    if not out:
+        # MUGEN refuses a statedef without controllers
+        out.append('[State -2, cmp none]\ntype = Null\ntrigger1 = 0\n')
     return '\n'.join(out) + '\n'
 
 def make(src, root, name, exprs, state, dist, dummy):
@@ -93,6 +96,13 @@ def make(src, root, name, exprs, state, dist, dummy):
     keys = ['cmd', 'cns', 'st'] + ['st%d' % i for i in range(0, 13)]
     hdr = re.compile(r'(?im)^\s*\[\s*statedef\s+-2\s*[\],]')
     blk = block(exprs, state, dist, dummy)
+    # a dummy that guards keeps its control (back is held all along) and
+    # does not walk: its walking speeds 0
+    if dummy == 'guard' and files.get('cns'):
+        p = find_file(dst, files['cns'])
+        t = read(p)
+        t = re.sub(r'(?im)^(\s*walk\.(fwd|back)\s*=\s*)[^;\n]*', r'\g<1>0', t)
+        write(p, t)
     # the character's own clipboard controllers (debug info) would write
     # over ours: Null in the copy
     clip = re.compile(r'(?im)^(\s*type\s*=\s*)(DisplayToClipboard|AppendToClipboard|ClearClipboard)\b')
@@ -141,7 +151,8 @@ if __name__ == '__main__':
     a.add_argument('--state')
     a.add_argument('--dist')
     a.add_argument('--exprs', default='')
-    a.add_argument('--dummy', action='store_true')
+    a.add_argument('--dummy', nargs='?', const='stand', default=None,
+                   help='stand (no control) or guard (control, no walking)')
     o = a.parse_args()
     exprs = [e.strip() for e in o.exprs.split(';') if e.strip()]
     for r in o.roots:
