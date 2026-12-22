@@ -63,3 +63,23 @@ in the simulator, and the colours' boxes are compared.
   (the character `zcam`); `camsim.sh`: the simulator again. `states/camfit.py`
   fits the smoothing's numbers.
 - `menus.sh`, `title.sh`: the menus' pictures in the simulator.
+
+## The commands (.cmd)
+
+A copy of Kung Fu Man (`t_cm`, by `cmgen.py`) with a list of commands shows
+on its clipboard, each tick, which are active. MUGEN is stepped a tick at a
+time (Scroll Lock) with a script of keys; the simulator plays the same one.
+Data in `$S/cm`; `commands/` has the lists, the keys and what each capture
+used: `NAME.keys`, `NAME.cmds` (its list, `commands.txt` if none) and
+`NAME.extra` (controllers added to Statedef -2: turns, hits, pauses).
+
+- `cmgen.py CHARSDIR...`: makes the character (`CMDS=` the list, `EXTRA=`
+  the controllers, `COL3=` the third value shown).
+  `cmgen.py --script NAME SEED TICKS`: random keys.
+- `cmcap.sh NAME TICKS`: MUGEN's, into `cm/NAME.m` (560 ticks at most, about
+  a minute). `cmplay.py` sends the keys, `scrollmod.py` keeps Scroll Lock
+  mapped, `cmcheck.py` lists the keys MUGEN lost.
+- `cmsim.sh NAME...`: the same in the simulator, against `cm/NAME.m`
+  (`cmcmp.py`): each command, tick by tick.
+- `cmtok.py`, `cmmod.py NAMES`: the model of MUGEN's reading the engine
+  follows, against the captures. `cmshow.py`, `cmview.py`: a look at them.

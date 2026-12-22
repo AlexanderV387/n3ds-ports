@@ -1,0 +1,11 @@
+[State -2, near]
+type = Pause
+trigger1 = gametime % 40 = 0 && teamside = 1
+time = 12
+movetime = 12
+[State -2, near]
+type = SuperPause
+trigger1 = gametime % 40 = 20 && teamside = 2
+time = 9
+movetime = 0
+anim = -1

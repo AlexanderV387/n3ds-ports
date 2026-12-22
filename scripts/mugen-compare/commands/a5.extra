@@ -1,0 +1,3 @@
+[State -2, turn]
+type = Turn
+trigger1 = gametime % 17 = 0

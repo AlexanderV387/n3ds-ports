@@ -1,0 +1,9 @@
+[State -2, near]
+type = PosAdd
+trigger1 = gametime % 40 = 0 && teamside = 1
+x = p2dist x - 45
+
+[State -2, go]
+type = ChangeState
+trigger1 = gametime % 40 = 0 && teamside = 1
+value = 200
