@@ -105,6 +105,18 @@ tensionhigh and tensionlow 200.
   `contsim.sh OUT SCRIPT FRAMES SHOTS`: the simulator's (in `$S/runcont`, a
   run folder with `t_cont` and `kfm` in its `select.def`).
 
+## Teams (Turns)
+
+- `teamgen.py CHARSDIR...`: `ta` to `tf`, copies of Kung Fu Man that show who
+  they are and what the triggers say, and fall when `RULES` says.
+- `teamrun.sh OUT N1 N2 "LIVES" "TICKS"`: a Team VS fight in MUGEN, read from
+  its pictures (`teamcap.sh`, `teamread.py`; `teamvs.keys`: the keys of one).
+  `teamsim.sh OUT "ta,ta" "td,td" RULESFILE FRAMES`: the same in the simulator
+  (`SECONDS_LIMIT`: a time over; `BIN=gdbsim.sh`: a backtrace where it ends).
+- `teamreal.sh OUT "A,B" "C,D" KO FRAMES`: real characters, with the memory
+  after each change. `teamtour.sh`, `teamtours.sh`: Team Arcade, lost and won,
+  and Team VS from the title.
+
 ## The commands (.cmd)
 
 A copy of Kung Fu Man (`t_cm`, by `cmgen.py`) with a list of commands shows
