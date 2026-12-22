@@ -105,7 +105,7 @@ tensionhigh and tensionlow 200.
   `contsim.sh OUT SCRIPT FRAMES SHOTS`: the simulator's (in `$S/runcont`, a
   run folder with `t_cont` and `kfm` in its `select.def`).
 
-## Teams (Turns)
+## Teams (Turns and Simul)
 
 - `teamgen.py CHARSDIR...`: `ta` to `tf`, copies of Kung Fu Man that show who
   they are and what the triggers say, and fall when `RULES` says.
@@ -115,7 +115,15 @@ tensionhigh and tensionlow 200.
   (`SECONDS_LIMIT`: a time over; `BIN=gdbsim.sh`: a backtrace where it ends).
 - `teamreal.sh OUT "A,B" "C,D" KO FRAMES`: real characters, with the memory
   after each change. `teamtour.sh`, `teamtours.sh`: Team Arcade, lost and won,
-  and Team VS from the title.
+  and Team VS from the title, by Turns or with `SIMUL=1`. In the simulator's
+  scripts `"ta,tb"` is a Turns team and `"ta+tb"` a Simul one.
+- `simul/one.sh OUT N1 N2 SECS TIME CTRLDS`: a fight in MUGEN with each side
+  alone (`0`), Simul (`s`) or by Turns (2 to 4), what falls and when in
+  `simul/OUT.rules`, what is shown in `OUT.ex` and its columns in `OUT.nm`;
+  `LOSE=1` Team.LoseOnKO, `ARC=1` Team Arcade, `LIVES="ta=500"` each one's
+  life, `TRIGGERS=simul/OUT.tr` conditions, one a line, shown as they turn true
+  (kg, kh: what a player that is not there reads as). Read with `teamread.py`
+  and `simul/uniq.py` (only the pictures where something changes).
 
 ## The commands (.cmd)
 

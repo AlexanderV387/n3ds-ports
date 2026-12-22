@@ -1,0 +1,2 @@
+R=lambda t,r,i,w:(t,'roundno=%d && id=%d'%(r,i),w)
+RULES={'ta':[R(20,1,57,'LifeSet|300'),R(20,2,56,'LifeSet|0'),R(20,2,57,'LifeSet|900'),R(20,3,56,'LifeSet|600'),R(20,3,57,'LifeSet|400')],'tb':[],'tc':[],'td':[R(20,1,58,'LifeSet|800'),R(20,1,59,'LifeSet|800'),R(20,2,58,'LifeSet|500'),R(20,2,59,'LifeSet|500'),R(20,3,58,'LifeSet|500'),R(20,3,59,'LifeSet|500')],'te':[],'tf':[]}

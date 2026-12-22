@@ -1,0 +1,36 @@
+enemy(1),statetype = S
+enemy(1),statetype != S
+enemy(1),movetype = I
+enemy(1),movetype != I
+enemy(1),name = "td"
+enemy(1),name != "td"
+helper(777),animelem = 1
+helper(777),animelem = 1, >= 0
+helper(777),time = 0 && 1
+!(helper(777),var(1) = 0)
+target,stateno = 0
+target,stateno != 200
+playerid(999),life = 0
+enemy(1),pos x = 0
+enemy(1),pos x != 0
+helper(777),alive = 0
+helper(777),alive
+helper(777),command = "holdfwd"
+helper(777),hitdefattr = SCA, NA
+helper(777),timemod = 4, 0
+p2stateno = 0
+p2stateno != 200
+p2life = 0
+p2bodydist x < 50
+p2bodydist x = [0,60]
+p2statetype = L
+p2statetype != A
+p2movetype != H
+p2movetype = I
+p2dist x > -1
+p2name = "ta"
+p2name != "xx"
+p2dist x = 0
+p2bodydist y = 0
+p2dist x != [-5,5]
+helper(777),var(1) = helper(777),var(2)

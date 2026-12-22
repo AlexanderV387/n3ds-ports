@@ -1,0 +1,1 @@
+gametime;roundstate;enemy,stateno;p2life;p2stateno;var(20);var(21);var(22);var(23);var(24);var(25);var(26);var(27);var(28);var(29);var(30);var(31);var(32);var(33);var(34);var(35);var(36);var(37);var(38)

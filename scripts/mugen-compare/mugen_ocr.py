@@ -44,14 +44,14 @@ def glyphs_of(band):
             x += 1
     return out
 
-def decode(band, table):
+def decode(band, table, unknown=None):
     text, prev = '', None
     for x0, x1, key in glyphs_of(band):
-        if key not in table:
+        if key not in table and unknown is None:
             return None
         if prev is not None and x0 - prev >= 3:
             text += ' '
-        text += table[key]
+        text += table.get(key, unknown)
         prev = x1
     return text
 

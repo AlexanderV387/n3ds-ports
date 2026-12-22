@@ -1,0 +1,1 @@
+gametime;roundno;roundstate;win;lose;drawgame;wintime;playerid(58),win;life;playerid(57),life;playerid(58),life;playerid(59),life;stateno;playerid(57),stateno;playerid(58),stateno;playerid(59),stateno

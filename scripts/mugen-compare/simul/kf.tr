@@ -1,0 +1,19 @@
+enemy(1),life = 0
+enemy(1),life != 5
+enemy(1),life < 500
+helper(777),var(1) = 0
+helper(777),var(1) != 3
+helper(777),stateno = [0,5]
+helper(777),stateno != [1,5]
+!(helper(777),stateno)
+p2stateno = 0
+p2stateno != 200
+p2life = 0
+p2bodydist x < 50
+p2bodydist x = [0,60]
+p2statetype = L
+p2statetype != A
+p2movetype != H
+p2movetype = I
+p2dist x > -1
+p2name = "td"

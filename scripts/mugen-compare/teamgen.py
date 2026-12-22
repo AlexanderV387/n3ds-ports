@@ -1,7 +1,7 @@
 """teamgen.py CHARSDIR...: ta to tf, copies of kfm for the team modes: each
 shows on its clipboard who it is and what the triggers say, and dies, or has
 its life and power set, as RULES say (name, first tick of RoundState 2 +
-ticks, condition, what)."""
+ticks, condition, what: "LifeSet|0" or "PosAdd|x = 5;y = 0"). STILL=1: none moves."""
 import shutil,sys,re,os
 RULES={ # name: [(ticks since RoundState 2, condition, controller)]
  'ta':[(20,'roundno=1','LifeSet|600'),(20,'roundno=1','PowerSet|800'),(120,'roundno=1','LifeSet|0')],
@@ -33,7 +33,14 @@ for d in sys.argv[1:]:
     for v in ('var(1)','var(59)','fvar(1)'): o+='[State -2, v]\r\ntype = VarAdd\r\ntrigger1 = var(40) = 1\r\n%s = 1\r\n\r\n'%v
     for ticks,cond,what in rules:
       k,v=what.split('|')
-      o+='[State -2, r]\r\ntype = %s\r\ntrigger1 = var(40) = %d && %s\r\nvalue = %s\r\nignorehitpause = 1\r\n\r\n'%(k,ticks,cond,v)
+      o+='[State -2, r]\r\ntype = %s\r\ntrigger1 = var(40) = %d && %s\r\n%s\r\nignorehitpause = 1\r\n\r\n'%(k,ticks,cond,v.replace(';','\r\n') if '=' in v else 'value = '+v)
+    if os.environ.get('STILL'): o+='[State -2, s]\r\ntype = CtrlSet\r\ntrigger1 = roundstate = 2\r\nvalue = 0\r\nignorehitpause = 1\r\n\r\n'   # no control: the computer does nothing
+    # TRIGGERS, a file: one condition per line, each sets var(2 + line) while it is true
+    if os.environ.get('TRIGGERS'):
+      for k,c in enumerate(open(os.environ['TRIGGERS']).read().split('\n')):
+        if c: o+='[State -2, w]\r\ntype = VarSet\r\ntrigger1 = 1\r\nvar(%d) = 0\r\nignorehitpause = 1\r\n\r\n[State -2, w]\r\ntype = VarSet\r\ntrigger1 = %s\r\nvar(%d) = 1\r\nignorehitpause = 1\r\n\r\n'%(2+k,c,2+k)
     c=rd(t+'/kfm.cns')
     if os.environ.get('LIFE'): c=re.sub(r'(?m)^life = \d+','life = '+os.environ['LIFE'],c,count=1)   # more life: finer percentages
+    for one in os.environ.get('LIVES','').split():   # LIVES="ta=500 tb=800": each one's life
+      if one.split('=')[0]==name: c=re.sub(r'(?m)^life = \d+','life = '+one.split('=')[1],c,count=1)
     wr(t+'/kfm.cns',c+o)
