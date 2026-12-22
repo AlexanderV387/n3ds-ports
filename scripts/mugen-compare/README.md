@@ -63,6 +63,28 @@ in the simulator, and the colours' boxes are compared.
   (the character `zcam`); `camsim.sh`: the simulator again. `states/camfit.py`
   fits the smoothing's numbers.
 - `menus.sh`, `title.sh`: the menus' pictures in the simulator.
+- `xpgen3.py`: the pieces the later batteries are written with; `f34.py`,
+  `f5.py`, `f678.py`, `f1011.py` and `fxgen.py` write explods' binding, those
+  of helpers, `space`, the common sparks and effects. `fxpatch.py`: the
+  coloured `fightfx`. `fxcmp.py NAME X0,Y0,X1,Y1...`: whole pictures by area.
+- `sheet.py NAME x0,y0,x1,y1 from,to,step offset`: a contact sheet, MUGEN's
+  over the simulator's. `loadcheck.sh NAME`: MUGEN's error, if it has one.
+
+## The camera's zoom (MUGEN 1.1)
+
+The character `zcam` (`states/zcam.cns`) shows the camera's triggers on its
+clipboard while it moves; `states/stages/` has the stages (`zoomin`,
+`zoomout`, `tensionhigh`, `tensionlow`, `zoomb`/`zoomn` with coloured
+backgrounds, by `zoombg.py`), for both `stages` folders. Alpine Train's case is
+a black copy with its numbers: 1280x720, zoomout .65, zoomin 1.15,
+tensionhigh and tensionlow 200.
+
+- `zoomcmp.sh STATE STAGE [ticks]`: MUGEN's and the simulator's, value by
+  value (`SKIPM=1`: the simulator only; `EXPRS=`: other triggers).
+- `zoomall.sh`: the simulator against every capture there is.
+- `zoommodel.py`: the model of the camera the engine follows.
+- `STAGE=zoomb xpcap.sh za`, `xpsim.sh za`, `shiftcmp.py za`: the backgrounds
+  and explods under zoom (`za` to `zd`; MUGEN's pictures come a tick later).
 
 ## The commands (.cmd)
 

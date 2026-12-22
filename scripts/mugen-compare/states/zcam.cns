@@ -1,0 +1,360 @@
+[Statedef 5601]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5601, 0]
+type = PosAdd
+trigger1 = time >= 5 && time < 35
+x = -2
+[State 5601, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5602]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5602, 0]
+type = VelSet
+trigger1 = time = 5
+x = -4
+[State 5602, 1]
+type = VelSet
+trigger1 = time = 25
+x = 0
+[State 5602, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5603]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5603, 0]
+type = VelSet
+trigger1 = time = 5
+x = -15
+[State 5603, 1]
+type = VelSet
+trigger1 = time = 11
+x = 0
+[State 5603, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5604]
+type = A
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5604, 0]
+type = VelSet
+trigger1 = time = 5
+x = -3
+y = -10
+[State 5604, 1]
+type = VelAdd
+trigger1 = time > 5 && time < 51
+y = .44
+[State 5604, 2]
+type = VelSet
+trigger1 = time = 51
+x = 0
+y = 0
+[State 5604, 3]
+type = PosSet
+trigger1 = time = 51
+y = 0
+[State 5604, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5605]
+type = A
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5605, 0]
+type = PosAdd
+trigger1 = time = 5
+x = -60
+y = -100
+[State 5605, 3]
+type = PosSet
+trigger1 = time = 45
+y = 0
+[State 5605, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+
+[Statedef 5610]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5610, 0]
+type = VelSet
+trigger1 = time = 5
+x = -5
+[State 5610, 1]
+type = VelSet
+trigger1 = time = 40
+x = 0
+[State 5610, 2]
+type = VelSet
+trigger1 = time = 60
+x = 5
+[State 5610, 3]
+type = VelSet
+trigger1 = time = 92
+x = 0
+[State 5610, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[Statedef 5612]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5612, 0]
+type = VelSet
+trigger1 = time = 5
+x = -8
+[State 5612, 1]
+type = VelSet
+trigger1 = time = 65
+x = 0
+[State 5612, 2]
+type = PosAdd
+trigger1 = time = 75
+y = -300
+[State 5612, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[Statedef 5613]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 1, p1]
+type = PosAdd
+trigger1 = time >= 5 && time < 20
+x = -6
+y = 0
+[State 1, p2]
+type = PosAdd
+trigger1 = time >= 20 && time < 60
+x = 6
+y = 0
+[State 1, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[Statedef 5614]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 1, p1]
+type = PosAdd
+trigger1 = time >= 5 && time < 6
+x = -60
+y = 0
+[State 1, v10]
+type = VelSet
+trigger1 = time = 10
+x = -1
+[State 1, v20]
+type = VelSet
+trigger1 = time = 20
+x = -2
+[State 1, v30]
+type = VelSet
+trigger1 = time = 30
+x = 3
+[State 1, v68]
+type = VelSet
+trigger1 = time = 68
+x = 0
+[State 1, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[Statedef 5615]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 1, v]
+type = VelSet
+trigger1 = time = 5
+x = -4
+y = -9
+
+[State 1, g]
+type = VelAdd
+trigger1 = time > 5 && time < 40
+y = .5
+
+[State 1, s]
+type = VelSet
+trigger1 = time = 42
+x = 5
+y = 0
+
+[State 1, z]
+type = PosSet
+trigger1 = time = 42
+y = 0
+
+[State 1, w]
+type = VelSet
+trigger1 = time = 62
+x = 0
+
+[State 1, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[Statedef 5616]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 1, v]
+type = VelSet
+trigger1 = time = 5
+x = 0
+y = -11
+
+[State 1, g]
+type = VelAdd
+trigger1 = time > 5 && time < 60
+y = .45
+
+[State 1, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
+[State 1, z]
+type = VelSet
+trigger1 = pos y >= 0 && time > 40
+y = 0
+
+[State 1, zz]
+type = PosSet
+trigger1 = pos y >= 0 && time > 40
+y = 0
+
+[Statedef -2]
+
+[State -2, rec0]
+type = VarSet
+trigger1 = gametime = 1
+fvar(10) = camerazoom
+
+[State -2, recx0]
+type = VarSet
+trigger1 = gametime = 1
+fvar(20) = camerapos x
+
+[State -2, rec1]
+type = VarSet
+trigger1 = gametime = 2
+fvar(11) = camerazoom
+
+[State -2, recx1]
+type = VarSet
+trigger1 = gametime = 2
+fvar(21) = camerapos x
+
+[State -2, rec2]
+type = VarSet
+trigger1 = gametime = 3
+fvar(12) = camerazoom
+
+[State -2, recx2]
+type = VarSet
+trigger1 = gametime = 3
+fvar(22) = camerapos x
+
+[State -2, rec3]
+type = VarSet
+trigger1 = gametime = 5
+fvar(13) = camerazoom
+
+[State -2, recx3]
+type = VarSet
+trigger1 = gametime = 5
+fvar(23) = camerapos x
+
+[State -2, rec4]
+type = VarSet
+trigger1 = gametime = 9
+fvar(14) = camerazoom
+
+[State -2, recx4]
+type = VarSet
+trigger1 = gametime = 9
+fvar(24) = camerapos x
+
+[State -2, rec5]
+type = VarSet
+trigger1 = gametime = 15
+fvar(15) = camerazoom
+
+[State -2, recx5]
+type = VarSet
+trigger1 = gametime = 15
+fvar(25) = camerapos x
+
+[State -2, rec6]
+type = VarSet
+trigger1 = gametime = 30
+fvar(16) = camerazoom
+
+[State -2, recx6]
+type = VarSet
+trigger1 = gametime = 30
+fvar(26) = camerapos x
+
+[State -2, rec7]
+type = VarSet
+trigger1 = gametime = 60
+fvar(17) = camerazoom
+
+[State -2, recx7]
+type = VarSet
+trigger1 = gametime = 60
+fvar(27) = camerapos x
+
+
+[State -2, stay]
+type = CtrlSet
+trigger1 = teamside = 2
+value = 0
+ignorehitpause = 1
+

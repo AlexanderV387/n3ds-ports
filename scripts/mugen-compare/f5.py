@@ -1,0 +1,12 @@
+from xpgen3 import *
+f=head(5555)
+for i,x in ((1,20),(2,40),(3,60),(4,80),(5,100),(6,120)): f+=he(i,5600+i,pos='%d,0'%x)
+f+=ex(10,postype='p1',pos='-30,-100',bindtime=-1)+ct('PalFX','time = 32',time=6,mul='0,0,0',add='0,0,0')
+E=lambda c,y,t='time = 0':ex(c,t,postype='p1',pos='0,%d'%y,bindtime=-1)
+D=lambda **k:ct('DestroySelf','time = 20',**k)
+f+=head(5601)+E(0,-40)+D(removeexplods=1)
+f+=head(5602)+he(21,5621,pos='0,0')+E(2,-60)+D(recursive=1)+head(5621)+E(1,-80)
+f+=head(5603)+he(31,5631,pos='0,0')+E(4,-100)+D(recursive=1,removeexplods=1)+head(5631)+E(3,-120)
+f+=head(5604)+he(41,5641,pos='0,0')+E(8,-60)+D()+head(5641)+E(5,-40)+E(6,-140,'time = 25 && (parent,stateno = 5555)')+E(7,-160,'time = 25')
+f+=head(5605)+E(9,-80)+D()+head(5606)+E(11,-100)
+save('f5',f)

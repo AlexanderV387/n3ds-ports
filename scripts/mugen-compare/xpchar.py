@@ -26,6 +26,10 @@ def sff(src,dst):
     struct.pack_into('<I',d,20,n+len(COLOURS)); struct.pack_into('<I',d,last,0)
     open(dst,'wb').write(d)
 if __name__=='__main__':
+    # ';;ver X' in it: its mugenversion
+    m=re.search(r'(?m)^;;ver (.*)$',open(sys.argv[1]).read()); ver=m.group(1) if m else '1.1'
+    # ';;lc W,H': its localcoord
+    m=re.search(r'(?m)^;;lc (.*)$',open(sys.argv[1]).read()); lc=m.group(1) if m else ''
     states,_,common=open(sys.argv[1]).read().partition(';;-2\n')  # what follows goes in Statedef -2
     # over the players unless it says so
     blocks=re.split(r'(?m)^(?=\[)',states)
@@ -44,7 +48,8 @@ if __name__=='__main__':
             f.write('\n[Begin Action 9400]\n'+''.join('7700,%d, 0,0, 1\n'%c for c in range(16)))
             f.write('\n[Begin Action 9999]\n-1,0, 0,0, -1\n')
         t=open(dst+'/kfm.def').read(); os.remove(dst+'/kfm.def')
-        t=re.sub(r'(?im)^mugenversion.*$','mugenversion = 1.1',t)
+        t=re.sub(r'(?im)^mugenversion.*$','' if ver=='none' else 'mugenversion = '+ver,t)
+        if lc: t=re.sub(r'(?im)^localcoord.*\n','',t); t=re.sub(r'(?im)^(mugenversion.*)$',lambda m:m.group(1)+'\nlocalcoord = '+lc,t)
         t=re.sub(r'(?im)^st  .*$',lambda m:m.group(0)+'\nst1 = xp.cns',t,count=1)
         open(dst+'/t_xp.def','w').write(t)
         open(dst+'/xp.cns','w').write(states)

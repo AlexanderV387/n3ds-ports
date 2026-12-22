@@ -1,0 +1,10 @@
+from xpgen3 import *
+f=head(5555,'1,0')+ct('Turn','time = 0')+he(1,5601,pos='-40,0')
+f+=ex(0,pos='30,-160')+ex(1,'time = 1',pos='20,-40',bindID='id',bindtime=-1)+ex(2,'time = 1',pos='20,-52',bindID=-1,bindtime=-1)
+f+=ex(3,'time = 1',pos='20,-64',bindID='id',bindtime=5,vel='2,0')+ex(4,'time = 1',pos='20,-40',bindID='(enemy,id)',bindtime=-1)
+f+=ex(5,'time = 1',pos='20,-76',bindID='(helper(1),id)',bindtime=-1)+ex(6,'time = 1',pos='20,-88',bindID='id')
+f+=ex(7,'time = 1',pos='20,80',bindID='id',bindtime=-1,space='screen')+ex(8,'time = 1',pos='20,-100',postype='p1',bindID='(enemy,id)',bindtime=-1)
+f+=ex(9,'time = 1',pos='20,-112',bindID='id',bindtime=-1,facing=-1)+ex(10,pos='30,-20',facing=-1,vel='1,0')
+f+=ex(11,'time = 1',pos='20,-124',bindID=99999,bindtime=-1)+ex(13,'time = 1',pos='20,-136',bindID=-2,bindtime=-1)
+f+=head(5601)+ex(12,'time = 1',pos='20,-148',bindID=-1,bindtime=-1)+ct('DestroySelf','time = 25')
+save('f3',f); save('f4',';;ver 1.0\n'+f)
