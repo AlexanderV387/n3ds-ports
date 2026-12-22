@@ -48,7 +48,7 @@ fi
 # clipboard parameters dumped as it sets them (DOLMEXICA_CLIPDUMP)
 (cd "$RUN" && PRISM_LINUX_HOLD2="$HOLD2" N3DS_SIM_HEAP=50331648 DOLMEXICA_CLIPDUMP=1 PRISM_LINUX_SCRIPT="700:$P1KEYS;704:none" \
   DOLMEXICA_VERSUS=1 DOLMEXICA_STAGE=${SIMSTAGE:-stages/black.def} DOLMEXICA_ALLOW_MINUS=1 DOLMEXICA_CHAR1=t_p1 DOLMEXICA_CHAR=t_dummy DOLMEXICA_BEHIND_AT=-1 \
-  DOLMEXICA_FRAMES=$((720 + N)) DOLMEXICA_EVERY=100000 timeout 900 ${BIN:-/home/user/dolmexicainfinite/DolmexicaInfiniteSim} \
+  DOLMEXICA_FRAMES=$((720 + N)) DOLMEXICA_EVERY=100000 timeout 900 ${BIN:-/home/user/imbabura/DolmexicaInfiniteSim} \
   --gtest_filter='ContinueHelperTest.JumpedOver' 2>&1 | grep "^clip" | tail -n $((N + 40)) > "$OUT/sim.txt")
 python3 $T/compare.py "$OUT/mugen.txt" "$OUT/sim.txt" "${ANCHOR:-$ST}" "$EXPRS" "$OUT/report.txt"
 head -3 "$OUT/report.txt"; tail -1 "$OUT/report.txt"

@@ -36,8 +36,9 @@ Si una sesión nueva de Claude retoma el proyecto, que lea primero este archivo 
 | [crispy-doom](https://github.com/AlexanderV387/crispy-doom) | `n3ds` | Crispy Doom y Crispy Strife |
 | [dsda-doom](https://github.com/AlexanderV387/dsda-doom) | `n3ds` | DSDA-Doom, más los `.cia` de Heretic y Hexen |
 | [NBlood](https://github.com/AlexanderV387/NBlood) | `n3ds` | Duke Nukem 3D (EDuke32); más adelante Blood, Redneck, Shadow Warrior, Exhumed |
-| [dolmexicainfinite](https://github.com/AlexanderV387/dolmexicainfinite) | `n3ds` | Motor compatible con MUGEN (Dolmexica Infinite) |
-| [prism](https://github.com/AlexanderV387/prism) | `n3ds` | La librería de Dolmexica, con la capa 3DS y el simulador `n3dssim` |
+| [imbabura](https://github.com/AlexanderV387/imbabura) (privado por ahora) | `main` | **Imbabura, el motor compatible con MUGEN.** Aquí sigue el trabajo desde el 22 dic. 2026: historia completa de dolmexicainfinite `a75b87e` y, en `prism/`, la de prism `4ac171f` |
+| [dolmexicainfinite](https://github.com/AlexanderV387/dolmexicainfinite) | `n3ds` | El port original de Dolmexica Infinite; parado, sustituido por imbabura |
+| [prism](https://github.com/AlexanderV387/prism) | `n3ds` | La librería de Dolmexica, con la capa 3DS y el simulador `n3dssim`; parado, ahora en `imbabura/prism/` |
 | [gzdoom-3ds](https://github.com/AlexanderV387/gzdoom-3ds) | `n3ds` y `uzdoom-3ds` | Fork del port de Legend of Doom de tinaut1986. `n3ds`: GZDoom 4.7.1 general. `uzdoom-3ds`: UZDoom 4.15 con backend 100% GPU (en curso) |
 
 ### Versiones publicadas y IDs de título
@@ -52,7 +53,7 @@ Si una sesión nueva de Claude retoma el proyecto, que lea primero este archivo 
 | Hexen | n3ds-hexen-v1.1.0 | `hexen.cia` (0xF3D5A) | `/3ds/hexen/` |
 | Duke Nukem 3D | n3ds-duke3d-v1.0.0 | `duke3d.cia` (0xF3D5B) | `/3ds/eduke32/` |
 | GZDoom / UZDoom | sin release | reservado 0xF3D5C | `/3ds/gzdoom/` |
-| Dolmexica (MUGEN) | sin release | `3ds/app.rsf` | `/3ds/dolmexica/` |
+| Imbabura (MUGEN) | sin release | `3ds/app.rsf` | `/3ds/dolmexica/` |
 
 Cada port usa un unique ID distinto: el siguiente libre es **0xF3D5D**. La guía para jugadores (instalación, rutas, archivos originales y qué se probó) está en [`instalacion.md`](instalacion.md).
 
@@ -79,8 +80,8 @@ En los forks, un commit en `n3ds` cuyo mensaje contiene `[release]` dispara el w
 | Crispy Doom/Strife | `sh tools/3ds/build-deps.sh`, luego `sh tools/3ds/build.sh --target crispy-doom_3dsx` y `--target crispy-strife_3dsx` |
 | DSDA-Doom / Heretic / Hexen | `sh tools/3ds/build-deps.sh`, luego `sh tools/3ds/build.sh` (los tres `.cia` salen del mismo ejecutable) |
 | Duke (NBlood) | `sh tools/3ds/build-deps.sh`, luego `sh tools/3ds/build.sh` |
-| Dolmexica | primero prism: `make -f Makefile.3ds -j` en `prism/`; luego `make -f Makefile.3ds -j` en `dolmexicainfinite/` (busca prism en `../prism`). Sale `dolmexica.3dsx`; el `.cia`, con `3ds/make-cia.sh` |
-| Simulador de prism | `make -f Makefile.n3dssim -j` en `prism/`: el código de texturas de la 3DS sobre una GPU y una memoria lineal simuladas, en Linux, con AddressSanitizer. Variables: `N3DS_SIM_SHOT=frames`, `N3DS_SIM_SHOT_DIR`, `N3DS_SIM_SHOT_LIST` (guardan imágenes PPM de los fotogramas) |
+| Imbabura | en `imbabura/`: `make -C prism -f Makefile.3ds -j` y luego `make -f Makefile.3ds -j`. Sale `imbabura.3dsx`; el `.cia`, con `3ds/make-cia.sh` |
+| Simulador de prism | en `imbabura/`: `make -C prism -f Makefile.n3dssim -j` y luego `make -f Makefile.sim -j`: el código de texturas de la 3DS sobre una GPU y una memoria lineal simuladas, en Linux, con AddressSanitizer. Variables: `N3DS_SIM_SHOT=frames`, `N3DS_SIM_SHOT_DIR`, `N3DS_SIM_SHOT_LIST` (guardan imágenes PPM de los fotogramas) |
 | GZDoom 4.7.1 (`gzdoom-3ds`, rama `n3ds`) | `./platform/3ds/build.sh hardware-hybrid`. Descarga y parchea SDL2, ZMusic, OpenAL Soft (NDSP), NovaGL, Freedoom y Legend of Doom. Sin `libsdl2-dev` en el host: `SDL2DIR=<sdl2 del host estático>`. Con `LOD3DS_FULL_MUSIC=1` se salta la conversión de música (ffmpeg) |
 | UZDoom (`gzdoom-3ds`, rama `uzdoom-3ds`) | `platform/3ds/build.sh` (ver [su README](https://github.com/AlexanderV387/gzdoom-3ds/blob/uzdoom-3ds/platform/3ds/README.md)): herramientas del host, compilación 3DS y `.3dsx` con los datos del motor dentro |
 
