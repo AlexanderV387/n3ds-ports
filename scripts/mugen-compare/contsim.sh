@@ -1,0 +1,3 @@
+# contsim.sh OUT SCRIPT FRAMES SHOTS: arcade from the title in the simulator, with t_cont (runcont)
+S=/tmp/claude-0/s/542574617194/scratchpad; cd $S/runcont || exit 1; O=$S/cont/$1; rm -rf $O; mkdir -p $O
+N3DS_SIM_HEAP=${HEAP:-100331648} DOLMEXICA_ALLOW_MINUS=1 ASAN_OPTIONS=verify_asan_link_order=0 PRISM_LINUX_SCRIPT="$2" DOLMEXICA_FRAMES=$3 N3DS_SIM_SHOT=$4 N3DS_SIM_SHOT_DIR=$O timeout 110 ${BIN:-/home/user/imbabura/DolmexicaInfiniteSim} --gtest_filter=ContinueHelperTest.ScreenTour > $O.log 2>&1; echo "$1 $? $(grep -c 'next screen' $O.log) screens, $(grep -c 'ERROR: Add\|SUMMARY' $O.log) faults"

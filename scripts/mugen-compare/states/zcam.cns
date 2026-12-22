@@ -269,6 +269,38 @@ type = PosSet
 trigger1 = pos y >= 0 && time > 40
 y = 0
 
+[Statedef 5617]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = -3,0
+
+[State 1, z1]
+type = Zoom
+triggerall = time >= 10
+trigger1 = time < 18
+scale = 1.5
+pos = 40,-60
+
+[State 1, z2]
+type = Zoom
+triggerall = time >= 25
+trigger1 = time < 32
+scale = .5
+pos = 0,0
+
+[State 1, z3]
+type = Zoom
+triggerall = time >= 38
+trigger1 = time < 45
+scale = 2
+
+[State 1, end]
+type = ChangeState
+trigger1 = time = 130
+value = 0
+
 [Statedef -2]
 
 [State -2, rec0]

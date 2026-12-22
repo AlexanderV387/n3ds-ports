@@ -86,6 +86,25 @@ tensionhigh and tensionlow 200.
 - `STAGE=zoomb xpcap.sh za`, `xpsim.sh za`, `shiftcmp.py za`: the backgrounds
   and explods under zoom (`za` to `zd`; MUGEN's pictures come a tick later).
 
+- `zoomwin.py`: the stages `zoomw` to `zoomw12` and their batteries (`zw` to
+  `ti`): `window`, `maskwindow`, `xscale`, `scalestart`, `scaledelta`,
+  parallax. `winall.sh`: all of them in the simulator. `runcmp.py NAME TICKS`
+  and `trap.py NAME TICKS`: the colours' runs, and a parallax's two sides.
+- `reflstage.py`, `reflsee.py`: a stage's reflection at three intensities.
+- `stagecmp.sh STAGE...`: real stages, two builds of the simulator (`sim_g19`
+  the old one). `widebuild.sh`: `sim_wide`, the simulator with the 3DS's
+  width; `combo.sh A B OUT`: pictures of a fight's first combo with it.
+
+## Hits without a shake, and the continue screen
+
+- `npstates.py` adds the states to `zshake`; `np.sh STATE TICKS` compares one
+  with MUGEN, `npsim.sh` all with the simulator only.
+- `contchar.py CHARSDIR`: `t_cont`, which dies at once as player 1.
+  `ACT="ms key ms key..." contcap.sh OUT`: MUGEN's arcade from the title with
+  it, in pictures; `contrec.sh OUT MOTIF W H`: the same recorded at 60 fps.
+  `contsim.sh OUT SCRIPT FRAMES SHOTS`: the simulator's (in `$S/runcont`, a
+  run folder with `t_cont` and `kfm` in its `select.def`).
+
 ## The commands (.cmd)
 
 A copy of Kung Fu Man (`t_cm`, by `cmgen.py`) with a list of commands shows
