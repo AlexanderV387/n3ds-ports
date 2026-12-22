@@ -45,3 +45,131 @@ type = SelfState
 trigger1 = Time = 40
 value = 0
 ctrl = 1
+
+;KO that lies down at once, P1 ready soon: measures over.waittime
+[Statedef 1991]
+type = S
+movetype = A
+physics = S
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 1991, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 1000
+hitflag = MAF
+guardflag =
+pausetime = 0,0
+sparkno = -1
+ground.type = High
+ground.velocity = 0
+p2stateno = 5150
+
+[State 1991, end]
+type = ChangeState
+trigger1 = Time = 20
+value = 0
+ctrl = 1
+
+;The same, P1 busy for long: measures the wait for P1
+[Statedef 1992]
+type = S
+movetype = A
+physics = S
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 1992, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 1000
+hitflag = MAF
+guardflag =
+pausetime = 0,0
+sparkno = -1
+ground.type = High
+ground.velocity = 0
+p2stateno = 5150
+
+[State 1992, end]
+type = ChangeState
+trigger1 = Time = 120
+value = 0
+ctrl = 1
+
+;KOs P2 and, 5 ticks later, itself: a double KO (over.hittime is 10)
+[Statedef 1993]
+type = S
+movetype = A
+physics = S
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 1993, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 1000
+hitflag = MAF
+guardflag =
+pausetime = 0,0
+sparkno = -1
+ground.type = High
+ground.velocity = 0
+p2stateno = 5150
+
+[State 1993, self]
+type = LifeAdd
+trigger1 = Time = 8
+value = -5000
+
+[State 1993, end]
+type = ChangeState
+trigger1 = Time = 20
+value = 0
+ctrl = 1
+
+;KOs P2 into a state of its own it never leaves, lying (New Kyouki's 5175)
+[Statedef 1994]
+type = S
+movetype = A
+physics = S
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 1994, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 1000
+hitflag = MAF
+guardflag =
+pausetime = 0,0
+sparkno = -1
+ground.type = High
+ground.velocity = 0
+p2stateno = 1996
+
+[State 1994, end]
+type = ChangeState
+trigger1 = Time = 20
+value = 0
+ctrl = 1
+
+[Statedef 1996]
+type = L
+movetype = H
+physics = N
+velset = 0,0
+
+; (MUGEN does not load a state without controllers)
+[State 1996, nothing]
+type = Null
+trigger1 = 1

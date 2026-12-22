@@ -10,7 +10,8 @@ made Null, and gets, at the start of its [Statedef -2]:
     6 per line, only numbers (read back from screenshots by mugen-ocr.py);
   - for P1 (teamside 1): on command "x" while in control, PosAdd to
     distance D from P2 (if --dist) and ChangeState to N (if --state);
-  - for P2 (teamside 2) with --dummy: no control, so it just stands.
+  - for P2 (teamside 2) with --dummy: no control, so it just stands;
+    with --life L its life is kept at L until it is hit (a KO).
 Expressions are separated by ';' (they can hold commas).
 """
 import argparse, os, re, shutil, sys
@@ -56,7 +57,7 @@ def find_file(d, rel):
         cur = os.path.join(cur, hits[0])
     return cur
 
-def block(exprs, state, dist, dummy):
+def block(exprs, state, dist, dummy, life=None):
     out = []
     # MUGEN shows the last lines of the clipboard and the last one is cut
     # at the screen's bottom: two long lines (AppendToClipboard without a
@@ -79,12 +80,15 @@ def block(exprs, state, dist, dummy):
         out.append('[State -2, cmp go]\ntype = ChangeState\ntrigger1 = %s\nvalue = %s\nctrl = 0\n' % (go, state))
     if dummy == 'stand':
         out.append('[State -2, cmp dummy]\ntype = CtrlSet\ntrigger1 = teamside = 2\nvalue = 0\nignorehitpause = 1\n')
+    if life is not None:
+        # its life kept at LIFE until it is hit (a KO in one hit)
+        out.append('[State -2, cmp life]\ntype = LifeSet\ntrigger1 = teamside = 2 && roundstate = 2 && life > %s && movetype != H\nvalue = %s\nignorehitpause = 1\n' % (life, life))
     if not out:
         # MUGEN refuses a statedef without controllers
         out.append('[State -2, cmp none]\ntype = Null\ntrigger1 = 0\n')
     return '\n'.join(out) + '\n'
 
-def make(src, root, name, exprs, state, dist, dummy):
+def make(src, root, name, exprs, state, dist, dummy, life=None):
     dst = os.path.join(root, name)
     if os.path.exists(dst):
         shutil.rmtree(dst)
@@ -95,7 +99,7 @@ def make(src, root, name, exprs, state, dist, dummy):
     files = files_section(deftext)
     keys = ['cmd', 'cns', 'st'] + ['st%d' % i for i in range(0, 13)]
     hdr = re.compile(r'(?im)^\s*\[\s*statedef\s+-2\s*[\],]')
-    blk = block(exprs, state, dist, dummy)
+    blk = block(exprs, state, dist, dummy, life)
     # a dummy that guards keeps its control (back is held all along) and
     # does not walk: its walking speeds 0
     if dummy == 'guard' and files.get('cns'):
@@ -151,9 +155,10 @@ if __name__ == '__main__':
     a.add_argument('--state')
     a.add_argument('--dist')
     a.add_argument('--exprs', default='')
+    a.add_argument('--life')
     a.add_argument('--dummy', nargs='?', const='stand', default=None,
                    help='stand (no control) or guard (control, no walking)')
     o = a.parse_args()
     exprs = [e.strip() for e in o.exprs.split(';') if e.strip()]
     for r in o.roots:
-        print(make(o.src, r, o.name, exprs, o.state, o.dist, o.dummy))
+        print(make(o.src, r, o.name, exprs, o.state, o.dist, o.dummy, o.life))

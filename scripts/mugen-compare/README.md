@@ -30,6 +30,16 @@ stage's background breaks the OCR). `SKIPM=1` reruns only the simulator, and
   `regress.list` (character, state, distance, anchor or `-`, tag) and prints
   one summary line each; a capture made with its own `EXPRS` keeps them in
   `exprs.txt`.
+- `DUMMYLIFE=50`: P2's life is kept at 50 until it is hit (a KO).
+- `SIMTIME=43` (with `SKIPM=1`): the simulator's round time, as `Time` in
+  MUGEN's `mugen.cfg`. With `SKIPM=1` each run has a folder of its own, so
+  `regress.sh` runs four at once.
+- `rounds.py FILE "$EXPRS"`: the end of a round, one line per change;
+  `rs.py LOG...`: when RoundState changes in `simfight2.sh` logs;
+  `slowmodel.py S`: the KO slowdown for a slow.time of S.
+- MUGEN's motif here is `data/mugen1`: its `fight.def` is the one read, not
+  `data/fight.def`. `stuckcap.sh`: how long a KOed one that never lies down
+  in 5150 is waited for.
 - `simfight2.sh C1 C2 LEVEL FRAMES OUT`: an AI fight in the simulator, for
   the crash and ASan regression.
 - `zshake-states.cns`: the states added to a copy of Kung Fu Man (`zshake`)

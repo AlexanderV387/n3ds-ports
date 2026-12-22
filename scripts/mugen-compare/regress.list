@@ -11,3 +11,13 @@ Jason_Voorhees 210 40
 orochi 1000 60
 Mileena 3000 40
 zshake 1990 30 - _t
+kfm 200 40 - _guard
+kfm 400 30 - _cguard
+kfm 410 30 - _cguard
+kfm 1000 40 - _getup
+zshake 1991 30 - _ko
+zshake 1992 30 - _ko
+kfm 1000 40 - _ko
+kfm 200 40 - _ko2
+zshake 1993 30 - _dko
+zshake 1994 30 - _stuck

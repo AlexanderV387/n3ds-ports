@@ -6,7 +6,7 @@
 # each tick's clipboard rows are read into <outdir>/mugen.txt.
 T=$(dirname "$(readlink -f "$0")")
 M="$1"; OUT="$(readlink -f "$2")"; P1="$3"; P2="$4"; N="${5:-60}"
-mkdir -p "$OUT"; rm -f "$OUT"/f*.png
+mkdir -p "$OUT"; rm -f "$OUT"/f*.png "$OUT"/s1*.png
 export DISPLAY=:99
 pgrep -x Xvfb >/dev/null || { (Xvfb :99 -screen 0 1024x768x24 >/dev/null 2>&1 &); sleep 2; }
 env -i HOME=/root PATH=/usr/bin:/bin wineserver -k 2>/dev/null
@@ -31,6 +31,8 @@ for k in $HOLD2KEYS; do xdotool keydown --window "$WIN" $k; done
 xdotool key --window "$WIN" Pause; sleep 0.5
 for k in $(seq 1000 $((1000+N))); do
   import -window root -crop $CROP +repage "$OUT/f$k.png" 2>/dev/null
+  # FULLSHOT=1: the whole screen too, small (texts, fades)
+  [ -n "$FULLSHOT" ] && import -window root -resize 320x240 "$OUT/s$k.png" 2>/dev/null
   [ $k = 1003 ] && for key in ${P1KEYS:-l}; do xdotool keydown --window "$WIN" $key; done
   [ $k = 1007 ] && for key in ${P1KEYS:-l}; do xdotool keyup --window "$WIN" $key; done
   xdotool key --window "$WIN" Scroll_Lock; sleep 0.12
