@@ -44,3 +44,22 @@ stage's background breaks the OCR). `SKIPM=1` reruns only the simulator, and
   the crash and ASan regression.
 - `zshake-states.cns`: the states added to a copy of Kung Fu Man (`zshake`)
   to measure a hit with a long shake into a custom get-hit state that moves.
+
+## By pictures: explods, sparks, after images, colors, the camera
+
+A copy of Kung Fu Man (`t_xp`, by `xpchar.py`) with plain coloured sprites
+goes to state 5555 on x; one picture a tick is taken in MUGEN (640x480) and
+in the simulator, and the colours' boxes are compared.
+
+- `xpgen.py`, `xpgen2.py`: write the batteries' states (`$S/xp/NAME.cns`);
+  what follows a `;;-2` line goes in Statedef -2. `states/` has those written
+  by hand (`e1`, `ed`/`ee` ReversalDef's spark, `cam` the camera).
+- `xpcap.sh NAME [ticks]`: MUGEN's pictures. One capture at a time.
+- `xpsim.sh NAME [ticks]`: the simulator's, then `xpcmp.py NAME` (or `CMP=`
+  another). `xpall.sh`: every battery again in the simulator.
+- `xpcol.py`: the after images' batteries, by columns; `aicol.py`/`aicmp.py`:
+  the colours along each trail; `palcmp.py`: PalFX's, tick by tick.
+- `camcmp.sh STATE...`: `camerapos` while P1 moves as `states/cam.cns` says
+  (the character `zcam`); `camsim.sh`: the simulator again. `states/camfit.py`
+  fits the smoothing's numbers.
+- `menus.sh`, `title.sh`: the menus' pictures in the simulator.

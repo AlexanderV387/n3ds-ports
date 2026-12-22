@@ -1,0 +1,97 @@
+[Statedef 5601]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5601, 0]
+type = PosAdd
+trigger1 = time >= 5 && time < 35
+x = -2
+[State 5601, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5602]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5602, 0]
+type = VelSet
+trigger1 = time = 5
+x = -4
+[State 5602, 1]
+type = VelSet
+trigger1 = time = 25
+x = 0
+[State 5602, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5603]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5603, 0]
+type = VelSet
+trigger1 = time = 5
+x = -15
+[State 5603, 1]
+type = VelSet
+trigger1 = time = 11
+x = 0
+[State 5603, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5604]
+type = A
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5604, 0]
+type = VelSet
+trigger1 = time = 5
+x = -3
+y = -10
+[State 5604, 1]
+type = VelAdd
+trigger1 = time > 5 && time < 51
+y = .44
+[State 5604, 2]
+type = VelSet
+trigger1 = time = 51
+x = 0
+y = 0
+[State 5604, 3]
+type = PosSet
+trigger1 = time = 51
+y = 0
+[State 5604, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0
+[Statedef 5605]
+type = A
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5605, 0]
+type = PosAdd
+trigger1 = time = 5
+x = -60
+y = -100
+[State 5605, 3]
+type = PosSet
+trigger1 = time = 45
+y = 0
+[State 5605, end]
+type = ChangeState
+trigger1 = time = 80
+value = 0

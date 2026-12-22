@@ -1,0 +1,129 @@
+; positions: where each postype and space puts them, P1 at -70 facing right
+[Statedef 5555]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+[State 5555, 0]
+type = Explod
+trigger1 = time = 0
+anim = 9000
+id = 1
+postype = p1
+pos = 10,-120
+removetime = 40
+[State 5555, 1]
+type = Explod
+trigger1 = time = 0
+anim = 9001
+postype = p2
+pos = 10,-120
+removetime = 40
+[State 5555, 2]
+type = Explod
+trigger1 = time = 0
+anim = 9002
+postype = front
+pos = -30,60
+removetime = 40
+[State 5555, 3]
+type = Explod
+trigger1 = time = 0
+anim = 9003
+postype = back
+pos = 30,60
+removetime = 40
+[State 5555, 4]
+type = Explod
+trigger1 = time = 0
+anim = 9004
+postype = left
+pos = 60,70
+removetime = 40
+[State 5555, 5]
+type = Explod
+trigger1 = time = 0
+anim = 9005
+postype = right
+pos = -60,70
+removetime = 40
+[State 5555, 6]
+type = Explod
+trigger1 = time = 0
+anim = 9006
+postype = p1
+pos = 40,-130
+facing = -1
+vfacing = -1
+removetime = 40
+[State 5555, 7]
+type = Explod
+trigger1 = time = 0
+anim = 9007
+space = screen
+pos = 160,60
+scale = 2,.5
+removetime = 40
+[State 5555, 8]
+type = Explod
+trigger1 = time = 0
+anim = 9008
+space = stage
+pos = 0,-100
+angle = 30
+removetime = 40
+[State 5555, 9]
+type = Explod
+trigger1 = time = 0
+anim = 9009
+postype = p1
+pos = 70,-90
+vel = 1.5,-1
+accel = 0,.1
+removetime = 20
+[State 5555, 10]
+type = Explod
+trigger1 = time = 0
+anim = 9010
+postype = p2
+pos = 40,-60
+vel = 1.5,-1
+accel = 0,.1
+removetime = 25
+[State 5555, 11]
+type = Explod
+trigger1 = time = 0
+anim = 9011
+postype = p1
+pos = -10,-30
+bindtime = 10
+removetime = 30
+[State 5555, 12]
+type = Explod
+trigger1 = time = 0
+anim = 9012
+postype = p1
+pos = -10,-100
+bindtime = -1
+removetime = 30
+vel = 1,0
+[State 5555, 13]
+type = Explod
+trigger1 = time = 0
+anim = 9013
+postype = p1
+pos = 30,-20
+scale = 1.5,1.5
+angle = 90
+removetime = 40
+[State 5555, move]
+type = PosAdd
+trigger1 = time > 5 && time < 25
+x = 2
+y = -1
+[State 5555, end]
+type = ChangeState
+trigger1 = time = 60
+value = 0
+ctrl = 1

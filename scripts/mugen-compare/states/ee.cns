@@ -1,0 +1,55 @@
+[Statedef 5555]
+type = S
+movetype = I
+physics = N
+anim = 9200
+velset = 0,0
+[State 5555, r]
+type = ReversalDef
+trigger1 = time < 20
+reversal.attr = SCA,NA
+pausetime = 8,8
+sparkno = S9201
+sparkxy = 45,-25
+hitsound = -1
+[State 5555, end]
+type = ChangeState
+trigger1 = time = 50
+value = 0
+ctrl = 1
+[Statedef 5556]
+type = S
+movetype = A
+physics = N
+anim = 9200
+velset = 0,0
+[State 5556, up]
+type = PosAdd
+trigger1 = time = 0
+y = -20
+[State 5556, h]
+type = HitDef
+trigger1 = time = 5
+attr = S,NA
+damage = 1
+animtype = light
+pausetime = 12,12
+sparkno = S9201
+sparkxy = -30,-70
+hitsound = -1
+guardsound = -1
+ground.type = high
+ground.slidetime = 5
+ground.hittime = 10
+ground.velocity = -4
+guardflag = MA
+[State 5556, end]
+type = ChangeState
+trigger1 = time = 50
+value = 0
+ctrl = 1
+;;-2
+[State -2, atk]
+type = ChangeState
+trigger1 = teamside = 2 && (enemy, stateno = 5555) && (enemy, time = 1) && stateno != 5556
+value = 5556
