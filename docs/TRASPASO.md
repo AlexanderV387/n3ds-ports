@@ -126,7 +126,7 @@ En [`controles-fps.md`](controles-fps.md):
   - **Volumen:** `volume` (PlaySnd y [Data]), `bgvolume` y `freqmul` se ignoran, como en MUGEN 1.1; `volumescale` llega hasta el volumen completo de MUGEN (1,25); el de [Data] no vale para los sonidos comunes.
   - **Música:** estaba unas 3 veces más floja que en MUGEN frente a los efectos (0,25 contra 0,75); ahora las opciones a 50 dan el equilibrio de MUGEN. Se leen `bgmvolume` del escenario y `[Sound]` del `mugen.cfg` de la 1.1.
   - **Asaltos:** los sonidos (los bucles también) siguen tras el KO y se cortan al empezar el siguiente.
-  - **No copiado a propósito:** MUGEN 1.1 cuenta el sitio de golpes, KO y SuperPause desde el borde izquierdo (un golpe en el centro suena por la derecha); aquí, desde el centro. El usuario decide.
+  - **No copiado a propósito:** MUGEN 1.1 cuenta el sitio de golpes, KO y SuperPause desde el borde izquierdo (un golpe en el centro suena por la derecha); aquí, desde el centro (decidido con el usuario: se queda así).
   - **Simulador:** usa ya el código de sonido de la 3DS con un DSP simulado (`N3DS_SIM_SOUND`). Los sonidos largos leídos de la SD y la música no pasan por él.
   - Comprobado: unidad 27/27, regresión completa sin diferencias, 17 escenas tick a tick, casos de Tag, 8 peleas largas y 4 con personajes reales y el montón de la consola, 0 fallos. Sin probar en la consola.
 - **Prueba 158: `imbabura-prueba158.3dsx`** (23 dic. 2026, imbabura `f1d411a`; md5 del `.3dsx` `c69032cbb2f7a25791d619ab40542851`, del `.elf.xz` `debe9fbe94e3b559e3f014d0e98b0607`). **Detalles pequeños medidos contra MUGEN 1.1:**
