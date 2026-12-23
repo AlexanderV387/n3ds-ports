@@ -217,3 +217,29 @@ stereo, 16 bits, no header).
   engine. `var(50)`, `var(51)`, `var(52)`: the KO, RoundState 4, the pose.
 - `bigalloc.cpp` (`g++ -fPIC -shared`, `LD_PRELOAD`): who asks `operator new`
   for 256 KB and more in the simulator.
+
+## Many fights at once (`campaign/`)
+
+Real characters, both played by the CPU, with the console's memory, looking for
+closed games, rounds that never end and players stuck in a state.
+
+- `one.sh OUT P1 P2 STAGE SEED FRAMES`, `all.sh [LIST] [FLAG]` (four at a time):
+  the 72 fights of `list.txt`, about six minutes. The simulator is a copy at
+  `$S/sim_camp`. Names with `-` need `DOLMEXICA_ALLOW_MINUS=1` (set there).
+- `teams.sh OUT TEAM1 TEAM2 STAGE SEED FRAMES` (`a,b` Turns, `a+b` Simul, `a/b`
+  Tag), `chain.sh OUT "p1/p2,p1/p2"` (several fights in one run): `m.list`.
+- `ana.py`: what looks wrong in each fight (over 900 ticks in a state, long
+  waits after the KO, no life lost for long). `seg.py FIGHT A B`: the states
+  between two frames. `div.py A B`: where two runs part.
+
+## Memory in pieces (`hardmem/`)
+
+The simulator refuses big blocks as a broken up heap would:
+`N3DS_SIM_NOROOM_MIN=BYTES` (this big and more), `N3DS_SIM_NOROOM_FROM=N` (from
+the Nth on), `N3DS_SIM_NOROOM_ONE=N` (only the Nth).
+
+- `all.sh`: heavy fights with every block over 128 KB, 256 KB, 512 KB and 1 MB
+  refused; `long.sh`: seven more, 3000 frames each, over 128 KB.
+- `round.sh NAME P1 P2 STAGE`: one request of each kind refused at a time.
+- `fatal.py`: who asked for the block that closed the game; `sites.py`: who
+  asks for big ones.

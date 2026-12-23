@@ -1,0 +1,72 @@
+f01|pinhead|abyss (1)|Alpine Train (closer zoom for jus)|1|9000
+f02|Galactus|Catwoman CVS|Alpine Train|2|9000
+f03|elastigirl|cvs_morrigan|GalactusOutpost|3|9000
+f04|FINFANGFOOM|TTA'Android 21|KOF XIV KYUKUGEN STAGE|4|9000
+f05|LadyDimitrescuFF|Jason Voorhees|[MVC2]Circus_Carnival|5|9000
+f06|cvslilith|Starfire|aquarium|6|9000
+f07|kfm|MVC2_Rogue|kfm|7|9000
+f08|AI-scream|PowerGirl|thanos_stage|8|9000
+f09|orochi|CvS_ZeroSuitSamus|tvc-aenslandcastle|9|9000
+f10|SatanZ2_PATCHED_V5_UPDATED_by_DANZEY|New_Kyouki|Aensland_Castle|10|9000
+f11|Kitana|Baiken|Alpine Train (closer zoom for jus)|11|9000
+f12|wonder_woman|Chun Li xi|Alpine Train|12|9000
+f13|Mileena|Art The Clown|GalactusOutpost|13|9000
+f14|New_Kyouki|HARLEYQUINN|KOF XIV KYUKUGEN STAGE|14|9000
+f15|tifa_z|NeoChunLi_CVS_FDR|[MVC2]Circus_Carnival|15|9000
+f16|chucky2|Cand|aquarium|16|9000
+f17|CRFreddy Krueger|apocalypse|kfm|17|9000
+f18|G6_Androide_18|SF2_cammy|thanos_stage|18|9000
+f19|cvs_morrigan|apocalypse|tvc-aenslandcastle|19|9000
+f20|tifa_z|Jason Voorhees|Aensland_Castle|20|9000
+f21|FINFANGFOOM|TTA'Android 21|Alpine Train (closer zoom for jus)|21|9000
+f22|AI-scream|Mileena|Alpine Train|22|9000
+f23|SatanZ2_PATCHED_V5_UPDATED_by_DANZEY|abyss (1)|GalactusOutpost|23|9000
+f24|Cand|Catwoman CVS|KOF XIV KYUKUGEN STAGE|24|9000
+f25|LadyDimitrescuFF|New_Kyouki|[MVC2]Circus_Carnival|25|9000
+f26|wonder_woman|Galactus|aquarium|26|9000
+f27|Kitana|MVC2_Rogue|kfm|27|9000
+f28|chucky2|Art The Clown|thanos_stage|28|9000
+f29|cvslilith|Baiken|tvc-aenslandcastle|29|9000
+f30|Starfire|NeoChunLi_CVS_FDR|Aensland_Castle|30|9000
+f31|orochi|pinhead|Alpine Train (closer zoom for jus)|31|9000
+f32|Chun Li xi|SF2_cammy|Alpine Train|32|9000
+f33|elastigirl|New_Kyouki|GalactusOutpost|33|9000
+f34|CRFreddy Krueger|HARLEYQUINN|KOF XIV KYUKUGEN STAGE|34|9000
+f35|PowerGirl|CvS_ZeroSuitSamus|[MVC2]Circus_Carnival|35|9000
+f36|kfm|G6_Androide_18|aquarium|36|9000
+f37|FINFANGFOOM|G6_Androide_18|kfm|37|9000
+f38|Chun Li xi|Starfire|thanos_stage|38|9000
+f39|CRFreddy Krueger|SF2_cammy|tvc-aenslandcastle|39|9000
+f40|orochi|TTA'Android 21|Aensland_Castle|40|9000
+f41|AI-scream|Jason Voorhees|Alpine Train (closer zoom for jus)|41|9000
+f42|wonder_woman|cvs_morrigan|Alpine Train|42|9000
+f43|Mileena|apocalypse|GalactusOutpost|43|9000
+f44|elastigirl|LadyDimitrescuFF|KOF XIV KYUKUGEN STAGE|44|9000
+f45|pinhead|HARLEYQUINN|[MVC2]Circus_Carnival|45|9000
+f46|PowerGirl|cvslilith|aquarium|46|9000
+f47|New_Kyouki|NeoChunLi_CVS_FDR|kfm|47|9000
+f48|Baiken|SatanZ2_PATCHED_V5_UPDATED_by_DANZEY|thanos_stage|48|9000
+f49|Art The Clown|Kitana|tvc-aenslandcastle|49|9000
+f50|MVC2_Rogue|kfm|Aensland_Castle|50|9000
+f51|Galactus|abyss (1)|Alpine Train (closer zoom for jus)|51|9000
+f52|Catwoman CVS|chucky2|Alpine Train|52|9000
+f53|tifa_z|CvS_ZeroSuitSamus|GalactusOutpost|53|9000
+f54|Cand|New_Kyouki|KOF XIV KYUKUGEN STAGE|54|9000
+f55|pinhead|orochi|[MVC2]Circus_Carnival|55|9000
+f56|AI-scream|apocalypse|aquarium|56|9000
+f57|cvs_morrigan|wonder_woman|kfm|57|9000
+f58|tifa_z|NeoChunLi_CVS_FDR|thanos_stage|58|9000
+f59|HARLEYQUINN|Kitana|tvc-aenslandcastle|59|9000
+f60|Mileena|chucky2|Aensland_Castle|60|9000
+f61|New_Kyouki|TTA'Android 21|Alpine Train (closer zoom for jus)|61|9000
+f62|FINFANGFOOM|SF2_cammy|Alpine Train|62|9000
+f63|LadyDimitrescuFF|Catwoman CVS|GalactusOutpost|63|9000
+f64|Baiken|cvslilith|KOF XIV KYUKUGEN STAGE|64|9000
+f65|SatanZ2_PATCHED_V5_UPDATED_by_DANZEY|Jason Voorhees|[MVC2]Circus_Carnival|65|9000
+f66|CvS_ZeroSuitSamus|Cand|aquarium|66|9000
+f67|G6_Androide_18|abyss (1)|kfm|67|9000
+f68|Chun Li xi|kfm|thanos_stage|68|9000
+f69|MVC2_Rogue|CRFreddy Krueger|tvc-aenslandcastle|69|9000
+f70|PowerGirl|Galactus|Aensland_Castle|70|9000
+f71|New_Kyouki|elastigirl|Alpine Train (closer zoom for jus)|71|9000
+f72|Art The Clown|Starfire|Alpine Train|72|9000
