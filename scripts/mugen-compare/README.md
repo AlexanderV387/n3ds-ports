@@ -185,3 +185,26 @@ used: `NAME.keys`, `NAME.cmds` (its list, `commands.txt` if none) and
   (`cmcmp.py`): each command, tick by tick.
 - `cmtok.py`, `cmmod.py NAMES`: the model of MUGEN's reading the engine
   follows, against the captures. `cmshow.py`, `cmview.py`: a look at them.
+
+## The sounds (`sound/`)
+
+MUGEN's audio recorded, against the simulator's (it runs the 3DS's own sound
+code on a simulated DSP; `N3DS_SIM_SOUND=FILE` writes what it plays: 44100 Hz,
+stereo, 16 bits, no header).
+
+- `sndgen.py`: makes `t_snd`, Kung Fu Man with pure tones as sounds, so that
+  each sound's volume on each side can be read by its frequency.
+- `batteries.py`: the cases, by slots of time (PlaySnd's parameters, places,
+  helpers, hits, KO, rounds, characters with their own [Data] volumescale...).
+  States start 100 ticks into the round: MUGEN puts the players back into state
+  0 when it gives them control.
+- `sndcap.sh NAME [LANE]`: battery NAME in MUGEN 1.1, into `NAME.m`. Needs
+  pulseaudio on `/tmp/pulse-mug` (`pulseaudio --exit-idle-time=-1 -n -L
+  "module-native-protocol-unix socket=/tmp/pulse-mug auth-anonymous=1"`); a null
+  sink per lane, so three can record at once. `GW` (GameWidth), `PW`
+  (PanningWidth), `WC` (WavChannels), `RN` (rounds), `STAGE`, `P2`, `OUT`.
+- `sndsim.sh NAME`: the same in the simulator, into `NAME.s`.
+- `tab.py NAME [FILE] [REF]`: slot by slot, when each tone starts, its ticks and its
+  volume left/right (1: a plain sound in the center, 2610 in MUGEN).
+  `tones.py`, `raw.py`: the tones without slots.
+- `sysgen.py IN OUT`: a .snd (common.snd, fight.snd) with tones instead.
