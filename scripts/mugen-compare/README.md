@@ -116,7 +116,7 @@ tensionhigh and tensionlow 200.
 - `teamreal.sh OUT "A,B" "C,D" KO FRAMES`: real characters, with the memory
   after each change. `teamtour.sh`, `teamtours.sh`: Team Arcade, lost and won,
   and Team VS from the title, by Turns or with `SIMUL=1` or `TAG=1`. In the simulator's
-  scripts `"ta,tb"` is a Turns team `"ta+tb"` a Simul one and `"ta/tb"` a Tag one (not in MUGEN), where
+  scripts `"ta,tb"` is a Turns team, `"ta+tb"` a Simul one and `"ta/tb"` a Tag one (not in MUGEN), where
   `DOLMEXICA_TAG="300:1,700:-2"` has side 1 change at frame 300 and side 2's
   fighting member fall at 700.
 - `simul/one.sh OUT N1 N2 SECS TIME CTRLDS`: a fight in MUGEN with each side
