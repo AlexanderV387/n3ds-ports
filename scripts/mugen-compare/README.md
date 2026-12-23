@@ -91,6 +91,13 @@ tensionhigh and tensionlow 200.
   parallax. `winall.sh`: all of them in the simulator. `runcmp.py NAME TICKS`
   and `trap.py NAME TICKS`: the colours' runs, and a parallax's two sides.
 - `reflstage.py`, `reflsee.py`: a stage's reflection at three intensities.
+- `shadowstages.py`: the stages for the shadows (`refls`, `reflc`, `sha` to
+  `she`, `shg`). `rgcmp.py NAME ["LABELS" SKIP]`: the colors of the sprite, its
+  reflection and its shadow for each transparency (`states/rg.cns`), each
+  `shadow` value (`sh.cns`), and noshadow, invisible and projectiles
+  (`si.cns`), MUGEN's and the simulator's.
+- `corners.py PNG`: the corners of the colored quads; `fit3d.py`: the turns in
+  depth (`states/ya.cns`, `yb.cns`) against each order, sign and distance.
 - `stagecmp.sh STAGE...`: real stages, two builds of the simulator (`sim_g19`
   the old one). `widebuild.sh`: `sim_wide`, the simulator with the 3DS's
   width; `combo.sh A B OUT`: pictures of a fight's first combo with it.
@@ -147,6 +154,13 @@ read from its screen; the simulator writes the same ones.
   `u1` and `u2` guarding (`PRISM_LINUX_HOLD2=right`), `k1t` a sweep (`k1` in
   the script), `v1` ChangeState's anim. A power 10 higher in some is a key of
   the capture; an enemy time off by one, the intro's.
+- Simul (`m1`, `m3`: each of the four jumping in turn, still or attacking;
+  `m4`: across the screen): MUGEN with `W=4500 simul/one.sh NAME s s 0 99 2`,
+  the simulator with `WHO=N clip4.sh NAME FRAMES`, N the player MUGEN showed.
+  Before their first tick the players walk at random: x can start elsewhere.
+  `camy5.py`: the camera's steps with four.
+- `snd.py`: the sounds in a recording of MUGEN's audio (pulseaudio's null
+  sink), against the keys sent.
 - `pairs.py`, `pair.py`: pictures, MUGEN's over the simulator's. `camx.py`,
   `camy.py`, `camy3.py`: the camera's models against MUGEN's numbers.
   `dust.py`, `guardstart.py`, `ai.py`: the sliding dust, guarding's start, the

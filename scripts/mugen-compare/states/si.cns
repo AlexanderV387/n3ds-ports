@@ -1,0 +1,104 @@
+[Statedef 5555]
+type = A
+movetype = I
+physics = N
+anim = 9500
+velset = 0,0
+
+[State 5555, e]
+type = PosSet
+trigger1 = 1
+x = 8
+y = -30
+
+[State 5555, e]
+type = AssertSpecial
+trigger1 = time = [10,11]
+flag = noshadow
+
+[State 5555, e]
+type = AssertSpecial
+trigger1 = time = [12,13]
+flag = globalnoshadow
+
+[State 5555, e]
+type = AssertSpecial
+trigger1 = time = [14,15]
+flag = invisible
+
+[State 5555, e]
+type = ChangeAnim
+trigger1 = time = 16
+value = 9999
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 16
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = -1
+
+[State 5555, e]
+type = AssertSpecial
+trigger1 = time = [16,17]
+flag = globalnoshadow
+
+[State 5555, e]
+type = Projectile
+trigger1 = time = 18
+projanim = 9500
+projremanim = 9999
+projhitanim = 9999
+projremovetime = 2
+postype = p1
+offset = 0,0
+velocity = 0,0
+projpriority = 1
+attr = S,NP
+hitflag = 
+projshadow = 0
+
+[State 5555, e]
+type = Projectile
+trigger1 = time = 20
+projanim = 9500
+projremanim = 9999
+projhitanim = 9999
+projremovetime = 2
+postype = p1
+offset = 0,0
+velocity = 0,0
+projpriority = 1
+attr = S,NP
+hitflag = 
+projshadow = -1
+
+[State 5555, e]
+type = Projectile
+trigger1 = time = 22
+projanim = 9500
+projremanim = 9999
+projhitanim = 9999
+projremovetime = 2
+postype = p1
+offset = 0,0
+velocity = 0,0
+projpriority = 1
+attr = S,NP
+hitflag = 
+projshadow = 0,1,0
+
+[State 5555, e]
+type = ChangeAnim
+trigger1 = time = 28
+value = 9500
+
+[State 5555, e]
+type = ChangeState
+trigger1 = time = 60
+value = 0
+ctrl = 1
+

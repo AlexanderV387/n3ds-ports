@@ -1,0 +1,173 @@
+[Statedef 5555]
+type = A
+movetype = I
+physics = N
+anim = 9500
+velset = 0,0
+
+[State 5555, p]
+type = PosSet
+trigger1 = 1
+x = 8
+y = -30
+
+[State 5555, a]
+type = ChangeAnim
+trigger1 = time = 1
+value = 9999
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 8
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 0
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 10
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = -1
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 12
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 1
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 14
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 1,1,1
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 16
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 255,255,255
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 18
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 255,0,0
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 20
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 0,0,255
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 22
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 100,150,200
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 24
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = -1,-1,-1
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 26
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 1,0,0
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 28
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 0,1,0
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 30
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = -1,100,0
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 32
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 128
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 34
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 300,300,300
+
+[State 5555, e]
+type = Explod
+trigger1 = time = 36
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+bindtime = -1
+shadow = 0,0,0
+
+[State 5555, z]
+type = ChangeState
+trigger1 = time = 60
+value = 0
+ctrl = 1

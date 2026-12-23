@@ -1,0 +1,102 @@
+[Statedef 5555]
+type = A
+movetype = I
+physics = N
+anim = 9500
+velset = 0,0
+
+[State 5555, c]
+type = PosSet
+trigger1 = 1
+x = 8
+y = -30
+
+[State 5555, c]
+type = ChangeAnim
+trigger1 = time > 0 && time < 14 && time % 2 = 0
+value = 9500 + time/2
+
+[State 5555, c]
+type = ChangeAnim
+trigger1 = time = 14
+value = 9500
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [14,15]
+trans = add
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [16,17]
+trans = add1
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [18,19]
+trans = sub
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [20,21]
+trans = addalpha
+alpha = 128,128
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [22,23]
+trans = addalpha
+alpha = 200,100
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [24,25]
+trans = none
+
+[State 5555, c]
+type = Trans
+trigger1 = time = [26,27]
+trans = default
+
+[State 5555, c]
+type = PalFX
+trigger1 = time = 28
+time = 2
+add = 64,0,0
+mul = 128,256,128
+
+[State 5555, c]
+type = PalFX
+trigger1 = time = 30
+time = 2
+color = 0
+add = 0,0,90
+
+[State 5555, c]
+type = ChangeAnim
+trigger1 = time = 32
+value = 9999
+
+[State 5555, c]
+type = Explod
+trigger1 = time = 32
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+
+[State 5555, c]
+type = Explod
+trigger1 = time = 34
+anim = 9500
+postype = p1
+pos = 0,0
+removetime = 2
+shadow = -1,-1,-1
+
+[State 5555, c]
+type = ChangeState
+trigger1 = time = 60
+value = 0
+ctrl = 1
+

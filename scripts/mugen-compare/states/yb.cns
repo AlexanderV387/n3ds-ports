@@ -1,0 +1,152 @@
+[Statedef 5555]
+type = S
+movetype = I
+physics = N
+anim = 0
+velset = 0,0
+
+[State 5555, 0]
+type = Explod
+trigger1 = time = 0
+anim = 9000
+postype = left
+pos = 40,50
+scale = 2,4
+removetime = 40
+facing = -1
+yangle = 60
+
+[State 5555, 1]
+type = Explod
+trigger1 = time = 0
+anim = 9001
+postype = left
+pos = 120,50
+scale = 2,4
+removetime = 40
+facing = -1
+xangle = 60
+
+[State 5555, 2]
+type = Explod
+trigger1 = time = 0
+anim = 9002
+postype = left
+pos = 200,50
+scale = 2,4
+removetime = 40
+facing = -1
+xangle = 40
+yangle = 50
+
+[State 5555, 3]
+type = Explod
+trigger1 = time = 0
+anim = 9003
+postype = left
+pos = 280,50
+scale = 2,4
+removetime = 40
+facing = -1
+xangle = 40
+yangle = 50
+angle = 20
+
+[State 5555, 4]
+type = Explod
+trigger1 = time = 0
+anim = 9004
+postype = left
+pos = 40,125
+scale = 2,4
+removetime = 40
+vfacing = -1
+yangle = 60
+
+[State 5555, 5]
+type = Explod
+trigger1 = time = 0
+anim = 9005
+postype = left
+pos = 120,125
+scale = 2,4
+removetime = 40
+vfacing = -1
+xangle = 60
+
+[State 5555, 6]
+type = Explod
+trigger1 = time = 0
+anim = 9006
+postype = left
+pos = 200,125
+scale = 2,4
+removetime = 40
+vfacing = -1
+xangle = 40
+yangle = 50
+
+[State 5555, 7]
+type = Explod
+trigger1 = time = 0
+anim = 9007
+postype = left
+pos = 280,125
+scale = 2,4
+removetime = 40
+vfacing = -1
+xangle = 40
+yangle = 50
+angle = 20
+
+[State 5555, 8]
+type = Explod
+trigger1 = time = 0
+anim = 9008
+postype = left
+pos = 40,200
+scale = 2,4
+removetime = 40
+xangle = 120
+
+[State 5555, 9]
+type = Explod
+trigger1 = time = 0
+anim = 9009
+postype = left
+pos = 120,200
+scale = 2,4
+removetime = 40
+yangle = 130
+angle = 25
+
+[State 5555, 10]
+type = Explod
+trigger1 = time = 0
+anim = 9010
+postype = left
+pos = 200,200
+scale = 2,4
+removetime = 40
+facing = -1
+vfacing = -1
+xangle = 40
+yangle = 50
+angle = 20
+
+[State 5555, 11]
+type = Explod
+trigger1 = time = 0
+anim = 9011
+postype = left
+pos = 280,200
+scale = 2,4
+removetime = 40
+angle = 20
+xangle = 30
+
+[State 5555, end]
+type = ChangeState
+trigger1 = time = 60
+value = 0
+ctrl = 1

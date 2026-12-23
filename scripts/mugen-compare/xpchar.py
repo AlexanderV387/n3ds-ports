@@ -45,6 +45,7 @@ if __name__=='__main__':
             f.write('\n[Begin Action 9200]\nClsn2Default: 1\n Clsn2[0] = -20,-100,20,0\nClsn1: 1\n Clsn1[0] = 0,-90,200,0\n0,0, 0,0, -1\n')
             f.write('\n[Begin Action 9201]\n7700,1, 0,0, 4\n7700,2, 0,0, 4\n7700,3, 0,0, 4\n7700,4, 0,0, 4\n')
             for c in range(4,13): f.write('\n[Begin Action %d]\n7700,%d, 0,0, -1, %s, , %s\n'%(9300+c,c,'H' if c in (10,11) else '','1,1,30' if c==12 else '2,1,30'))
+            for c,t in enumerate(('','A','A1','S','AS128D128','AS64D192','AS256D128')): f.write('\n[Begin Action %d]\n7700,4, 0,0, -1, , %s, 4,4,0\n'%(9500+c,t))
             f.write('\n[Begin Action 9400]\n'+''.join('7700,%d, 0,0, 1\n'%c for c in range(16)))
             f.write('\n[Begin Action 9999]\n-1,0, 0,0, -1\n')
         t=open(dst+'/kfm.def').read(); os.remove(dst+'/kfm.def')
