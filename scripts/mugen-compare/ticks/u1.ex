@@ -1,0 +1,1 @@
+gametime;roundno;roundstate;stateno;time;floor((pos x+camerapos x)*100);floor(pos y*100);hitpausetime;anim;animelemno(0);life;power;(enemy,stateno);(enemy,time);floor(((enemy,pos x)+camerapos x)*100);floor((enemy,pos y)*100);(enemy,anim);(enemy,animelemno(0));(enemy,life);floor(camerapos x*100);floor(camerapos y*100)

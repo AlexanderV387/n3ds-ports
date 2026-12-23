@@ -6,6 +6,7 @@ RUN=$(mktemp -d "$S/cmprun.XXXXXX"); trap 'rm -rf "$RUN"' EXIT
 mkdir -p "$RUN/assets/chars"; for f in $S/run/assets/*; do [ "${f##*/}" = chars ] || ln -s "$f" "$RUN/assets/"; done
 for f in $S/run/assets/chars/*; do case ${f##*/} in t[a-f]) ;; *) ln -s "$f" "$RUN/assets/chars/";; esac; done
 [ -z "$SECONDS_LIMIT" ] || { rm "$RUN/assets/data"; mkdir "$RUN/assets/data"; ln -s $S/run/assets/data/* "$RUN/assets/data/"; rm "$RUN/assets/data/mugen.cfg"; sed "s/^Time = .*/Time = $SECONDS_LIMIT/" $S/run/assets/data/mugen.cfg > "$RUN/assets/data/mugen.cfg"; }
+[ -n "$KFM" ] && { rm "$RUN/assets/chars/kfm"; ln -s "$KFM" "$RUN/assets/chars/kfm"; }   # KFM: another kfm to copy (MUGEN 1.1's own: the times depend on its mugenversion)
 RULES=$4 python3 -I $T/teamgen.py "$RUN/assets/chars" || exit 1
 one() { case $1 in *,*|*+*|*/*) ;; *) echo $1;; esac; }; two() { case $1 in *,*|*+*|*/*) echo $1;; esac; }
 (cd "$RUN" && ASAN_OPTIONS=verify_asan_link_order=0 N3DS_SIM_HEAP=${HEAP:-50331648} N3DS_SIM_SHOT="${SHOTS:-1}" N3DS_SIM_SHOT_DIR="$OUT" \

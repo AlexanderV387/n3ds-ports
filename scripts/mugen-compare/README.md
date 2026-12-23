@@ -127,6 +127,31 @@ tensionhigh and tensionlow 200.
   (kg, kh: what a player that is not there reads as). Read with `teamread.py`
   and `simul/uniq.py` (only the pictures where something changes).
 
+## Scenes tick by tick (`ticks/`)
+
+Two copies of Kung Fu Man do what a list of rules says at each tick after
+RoundState 2 (`NAME.rules`: tick, condition, controller; whole statedefs can
+be added in a last rule). MUGEN 1.1 is stepped a tick at a time and both
+players' values (position, state, animation, life, power) and the camera's are
+read from its screen; the simulator writes the same ones.
+
+- MUGEN: `FAST=1 EXTRA="1500 l 1200 step:200" LANE=1 simul/one.sh NAME 0 0 0 99 3`
+  (200 ticks; `LANE=2`: a second MUGEN at the same time; `STILL=`: the players
+  keep control). `ticks/real.sh "NAME LANE TICKS"...` tries again when it lost
+  the keys. `NAME.txt` are its numbers, here for the scenes there are.
+- `clip.sh NAME FRAMES`: the simulator's. `tick.py NAME STATE`: every tick
+  that differs, from player 1's first in STATE (`TOL=2`: hundredths of a pixel).
+- `ticks.sh`: all the scenes again in the simulator, in a few seconds. In `w1`
+  both hit each other, `w2` and `w4` are KOs, `s1` and `s2` hits and a throw,
+  `j1` and `j2` jumps, `t1` crossing over and turning, `q3` the screen's sides,
+  `u1` and `u2` guarding (`PRISM_LINUX_HOLD2=right`), `k1t` a sweep (`k1` in
+  the script), `v1` ChangeState's anim. A power 10 higher in some is a key of
+  the capture; an enemy time off by one, the intro's.
+- `pairs.py`, `pair.py`: pictures, MUGEN's over the simulator's. `camx.py`,
+  `camy.py`, `camy3.py`: the camera's models against MUGEN's numbers.
+  `dust.py`, `guardstart.py`, `ai.py`: the sliding dust, guarding's start, the
+  after images. `tagcases.sh`: Tag's special cases.
+
 ## The commands (.cmd)
 
 A copy of Kung Fu Man (`t_cm`, by `cmgen.py`) with a list of commands shows
