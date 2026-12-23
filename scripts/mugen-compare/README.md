@@ -208,3 +208,12 @@ stereo, 16 bits, no header).
   volume left/right (1: a plain sound in the center, 2610 in MUGEN).
   `tones.py`, `raw.py`: the tones without slots.
 - `sysgen.py IN OUT`: a .snd (common.snd, fight.snd) with tones instead.
+
+## Others
+
+- `roundend/gen.py ROOT...`, `roundend/cap.sh LANE N SECONDS`: `t_rw1` to
+  `t_rw4`, KOed ones who never lie in state 5150 (and a winner without
+  control): MUGEN 1.1 starts the win poses 990 ticks after the KO, so does the
+  engine. `var(50)`, `var(51)`, `var(52)`: the KO, RoundState 4, the pose.
+- `bigalloc.cpp` (`g++ -fPIC -shared`, `LD_PRELOAD`): who asks `operator new`
+  for 256 KB and more in the simulator.
