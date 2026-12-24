@@ -215,6 +215,9 @@ stereo, 16 bits, no header).
   `t_rw4`, KOed ones who never lie in state 5150 (and a winner without
   control): MUGEN 1.1 starts the win poses 990 ticks after the KO, so does the
   engine. `var(50)`, `var(51)`, `var(52)`: the KO, RoundState 4, the pose.
+- `roundend/kyouki.py ROOT...`, `R=ROUNDS roundend/kycap.sh LANE P2 SECONDS NAME`:
+  the same with New Kyouki's own 8900 (`t_ky`), read off the screen by eye. In
+  the simulator: `DOLMEXICA_CLIPDUMP=1 DOLMEXICA_ALLOW_MINUS=1`.
 - `bigalloc.cpp` (`g++ -fPIC -shared`, `LD_PRELOAD`): who asks `operator new`
   for 256 KB and more in the simulator.
 
