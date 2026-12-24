@@ -231,6 +231,12 @@ closed games, rounds that never end and players stuck in a state.
 - `ana.py`: what looks wrong in each fight (over 900 ticks in a state, long
   waits after the KO, no life lost for long). `seg.py FIGHT A B`: the states
   between two frames. `div.py A B`: where two runs part.
+- `eve.sh OUT "p1/p2,p1/p2" [FRAMES]`: the select screen and fights in turn
+  (`f8.txt`: eight as in a player's log), the heap laid out as the console's
+  (`N3DS_SIM_HEAP_PIECES=1`), its biggest free piece printed at each screen.
+  `left.py OUT N`: what the Nth fight left in the heap, by who made it (run it
+  with `N3DS_SIM_TRACK=1`); `walls.py OUT N`: what stands between the big free
+  pieces.
 
 ## Memory in pieces (`hardmem/`)
 
@@ -243,3 +249,13 @@ the Nth on), `N3DS_SIM_NOROOM_ONE=N` (only the Nth).
 - `round.sh NAME P1 P2 STAGE`: one request of each kind refused at a time.
 - `fatal.py`: who asked for the block that closed the game; `sites.py`: who
   asks for big ones.
+
+## The console's own build in an emulator (`emulator/`)
+
+`front.c` runs Azahar's libretro core with no screen (software renderer, frames
+saved as `.ppm`): `shot.sh SECONDS FRAMES EVERY`. The virtual SD is
+`save/Azahar/sdmc/3ds/dolmexica/`, with a copy of the game's folder;
+`autostart.txt` there starts a fight or the select screen. `lower.py ASSETS`
+links the files whose name's case is not the one asked for (the host minds it,
+the console's SD does not). Only for whether it starts and its logic: a fight
+goes at some 3 frames a second.
