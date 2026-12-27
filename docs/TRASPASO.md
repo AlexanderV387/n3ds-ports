@@ -53,9 +53,9 @@ Si una sesión nueva de Claude retoma el proyecto, que lea primero este archivo 
 | Hexen | n3ds-hexen-v1.1.0 | `hexen.cia` (0xF3D5A) | `/3ds/hexen/` |
 | Duke Nukem 3D | n3ds-duke3d-v1.0.0 | `duke3d.cia` (0xF3D5B) | `/3ds/eduke32/` |
 | GZDoom / UZDoom | sin release | reservado 0xF3D5C | `/3ds/gzdoom/` |
-| Imbabura (MUGEN) | sin release | `3ds/app.rsf` | `/3ds/dolmexica/` |
+| Imbabura (MUGEN) | sin release | `imbabura.cia` (0xF3D5D) | `/3ds/dolmexica/` |
 
-Cada port usa un unique ID distinto: el siguiente libre es **0xF3D5D**. La guía para jugadores (instalación, rutas, archivos originales y qué se probó) está en [`instalacion.md`](instalacion.md).
+Cada port usa un unique ID distinto: el siguiente libre es **0xF3D5E**. La guía para jugadores (instalación, rutas, archivos originales y qué se probó) está en [`instalacion.md`](instalacion.md).
 
 ### Cómo se publica
 
@@ -120,7 +120,11 @@ En [`controles-fps.md`](controles-fps.md):
   1. **Hecho en la 113:** paneles táctiles de especiales en la pantalla de abajo durante la pelea (estilo Super Street Fighter IV 3D / Tekken 3D: tocar un panel activa ese comando del `.cmd`, como la trampa de la IA). Además, el menú de pausa ampliado (reiniciar round y combate: el motor ya tiene `resetRound`/`reloadFight`, las teclas F4 y Shift+F4 de MUGEN; nivel de CPU, tiempo, volumen, velocidad, ocultar barras, FPS, botones: por decidir).
   2. **Fase actual: equipos** (hechos: Turns en la prueba 154, Simul en la 155 y Tag en la 156; falta que el dueño los pruebe en la consola). Tag tipo MvC (tocar abajo al compañero para que entre) y la vida de todo el equipo en la pantalla de abajo. El motor solo tiene 1 contra 1 (`DreamPlayer mPlayers[2]`); MUGEN 1.1 no tiene Tag (solo IKEMEN GO) y la mayoría de personajes no están hechos para entrar y salir; varios personajes cargados chocan con la memoria (Kyouki solo ya es grande). Posible paso intermedio: modo por turnos estilo KOF ("Turns" de MUGEN), que sigue siendo 1 contra 1.
 - **Fase de mejora (acordada con el dueño el 24 dic. 2026, sustituye a la de igualación):** las mejoras no cambian cómo pelean los personajes (golpes, daño y tiempos, como MUGEN); las diferencias a propósito se escriben aquí; los fallos de personajes se siguen arreglando comparando con MUGEN.
-- **Última prueba: `imbabura-prueba169.3dsx`** (27 dic. 2026, imbabura `1c5db16`; md5 del `.3dsx` `74e68d499302b638eb5db5253e2bbf91`; el `.elf.xz` es el mismo de la 168). **Música del Mirador de Imbabura.** El código no cambia: solo los archivos de dentro del juego. **Falta la consola.**
+- **Última prueba: `imbabura-prueba170.cia`** (27 dic. 2026, imbabura `ca70ec9`; md5 `0ddce1abca28d3be1849ac9fe2f564b8`). **Primer CIA**, paso 1 de 2: el mismo programa que la 169 (mismo `.elf`), con el banner nuevo. **Falta la consola.**
+  - `make -f Makefile.3ds cia` (con `makerom` y `bannertool` en el PATH; aquí se compilaron de 3DSGuy/Project_CTR y diasurgical/bannertool). ID 0xF3D5D. Usa la misma carpeta de la SD que el 3dsx: conviven y comparten personajes, ajustes y caché.
+  - **Emulador** (mismo contenido como `.cxi`: `FORMAT=ncch`): arranca y pelea igual que el 3dsx, con la misma memoria (68 MB lineales libres al empezar). Sin sonido en el banner.
+  - **Paso 2, cuando la 170 funcione en la consola:** `MEMORY_MODE=178MB`. En el emulador ya arranca y da 123 MB lineales en vez de 68. Queda repartir esa memoria (montón de 48 MB fijo en `main.cpp`, límites de texturas y sonidos) sin cambiar el 3dsx.
+- **Prueba 169: `imbabura-prueba169.3dsx`** (27 dic. 2026, imbabura `1c5db16`; md5 del `.3dsx` `74e68d499302b638eb5db5253e2bbf91`; el `.elf.xz` es el mismo de la 168). **Música del Mirador de Imbabura.** El código no cambia: solo los archivos de dentro del juego. **Falta la consola.**
   - **Sanjuanito original** en mi menor, 112 negras por minuto: quena, rondador, violín, charango, bajo, bombo y chajchas, sintetizados en `tools/stage/make_music.py` (sin grabaciones). 111 s: entrada y vuelta de 92 compases (`bgmloopstart = 411456`), OGG estéreo de 32 kHz (1,5 MB, en el romfs).
   - **Comprobado:** volumen medio de -14,6 LUFS; en el emulador (compilación de consola, audio grabado) suena y la repetición vuelve al punto exacto; mismos fps con y sin música. Nadie la ha escuchado todavía: medida, no oída.
   - **Audio en el emulador:** necesita un `sdmc:/3ds/dspfirm.cdc` cualquiera con `DSP1` en 0x100 (Azahar no lo ejecuta).
